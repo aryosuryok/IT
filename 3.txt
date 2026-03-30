@@ -1,0 +1,19 @@
+SELECT 
+	CASE
+    	WHEN umur <= 14 THEN '01'
+        WHEN umur BETWEEN 15 and 19 THEN '02'
+        WHEN umur BETWEEN 20 and 24 THEN '03'
+        WHEN umur BETWEEN 25 and 29 THEN '04'
+        WHEN umur BETWEEN 30 and 34 THEN '05'
+        WHEN umur BETWEEN 35 and 39 THEN '06'
+        WHEN umur BETWEEN 40 and 44 THEN '07'
+        WHEN umur BETWEEN 45 and 49 THEN '08'
+        WHEN umur BETWEEN 50 and 54 THEN '09'
+        WHEN umur BETWEEN 55 and 59 THEN '10'
+        WHEN umur >=60 THEN '11'
+        WHEN umur IS NULL THEN '(NULL)'
+    END as KelompokUsia,
+    COUNT(*) AS jumlah
+FROM (SELECT IdNasabah, NamaNasabah, TanggalLahir, TIMESTAMPDIFF(YEAR, TanggalLahir, CURDATE())AS umur FROM data_nasabah) as dummy_table
+GROUP BY KelompokUsia
+ORDER BY KelompokUsia
